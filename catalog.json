@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T22:21:40.280Z",
+  "updated_at": "2026-12-06T22:21:43.792Z",
   "org_name": "UnifySuite",
   "sections": {
     "all": {
@@ -108,7 +108,7 @@
       "description_es": "Conversión inteligente entre PDF, Word, Excel, PowerPoint e imágenes a 300 DPI.",
       "description_en": "Intelligent conversion between PDF, Word, Excel, PowerPoint and images at 300 DPI.",
       "repo": "UnifySuite/DocumentConverter",
-      "exe": "UnifySuite-DocumentConverter.exe",
+      "exe": "DocumentConverter.exe",
       "dir": "UnifySuite-DocumentConverter",
       "icon": "docs.png",
       "badge_es": "OFICINA",
