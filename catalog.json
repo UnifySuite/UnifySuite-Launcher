@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T22:10:47.928Z",
+  "updated_at": "2026-12-06T22:21:29.104Z",
   "org_name": "UnifySuite",
   "sections": {
     "all": {
@@ -76,7 +76,7 @@
       "description_es": "Borrador de fondos, escalador y marca de agua en lote para tus fotografías.",
       "description_en": "Background remover, AI upscaler and batch watermarking for your photos.",
       "repo": "UnifySuite/ImageTools",
-      "exe": "UnifySuite-ImageTools.exe",
+      "exe": "ImageTools.exe",
       "dir": "UnifySuite-ImageTools",
       "icon": "quality.webp",
       "badge_es": "CREATIVO",
