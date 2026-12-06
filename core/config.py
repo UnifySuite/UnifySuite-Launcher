@@ -23,7 +23,7 @@ CATALOG_RAW_URL = f"https://raw.githubusercontent.com/{GITHUB_REPO}/main/catalog
 ADMIN_PANEL_URL = f"https://unifysuite.github.io/UnifySuite-Launcher/"
 
 # Fallback si aún no existe archivo de versión local ni conexión
-DEFAULT_LAUNCHER_VERSION = "v1.7.0"
+DEFAULT_LAUNCHER_VERSION = "v1.9.0"
 
 
 def get_base_dir() -> str:

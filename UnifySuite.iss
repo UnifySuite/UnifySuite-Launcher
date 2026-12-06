@@ -1,7 +1,7 @@
 [Setup]
 ; Información básica
 AppName=UnifySuite
-AppVersion=1.5
+AppVersion=1.9.0
 AppPublisher=Alan Dave
 DefaultDirName={autopf}\UnifySuite
 DefaultGroupName=UnifySuite

@@ -1375,7 +1375,11 @@
           Object.values(catalog.apps || {}).map(a => (a.repo || "").toLowerCase())
         );
 
-        const ignored = new Set([`${ORG_NAME}/unifysuite-launcher`.toLowerCase(), `${ORG_NAME}/android`.toLowerCase()]);
+        const ignored = new Set([
+          `${ORG_NAME}/unifysuite-launcher`.toLowerCase(),
+          `${ORG_NAME}/unifysuite-android`.toLowerCase(),
+          `${ORG_NAME}/android`.toLowerCase(),
+        ]);
         let newCount = 0;
 
         for (const r of repos) {
