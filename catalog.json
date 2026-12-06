@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T22:21:29.104Z",
+  "updated_at": "2026-12-06T22:21:34.000Z",
   "org_name": "UnifySuite",
   "sections": {
     "all": {
@@ -92,7 +92,7 @@
       "description_es": "Transcripción y generación automática de subtítulos con Whisper AI de forma local.",
       "description_en": "Automatic subtitle transcription and burning with Whisper AI locally.",
       "repo": "UnifySuite/SubtitleGenerator",
-      "exe": "UnifySuite-SubtitleGenerator.exe",
+      "exe": "SubtitleGenerator.exe",
       "dir": "UnifySuite-SubtitleGenerator",
       "icon": "subtitle.png",
       "badge_es": "EDICIÓN",
