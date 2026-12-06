@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T22:21:34.000Z",
+  "updated_at": "2026-12-06T22:21:40.280Z",
   "org_name": "UnifySuite",
   "sections": {
     "all": {
@@ -124,7 +124,7 @@
       "description_es": "Descarga por lotes desde YouTube, TikTok, Instagram y playlists con soporte paralelo.",
       "description_en": "Batch downloader from YouTube, TikTok, Instagram and playlists with parallel support.",
       "repo": "UnifySuite/LinkConverter",
-      "exe": "UnifySuite-LinkConverter.exe",
+      "exe": "LinkConverter.exe",
       "dir": "UnifySuite-LinkConverter",
       "icon": "link_converter.webp",
       "badge_es": "DESCARGA",
