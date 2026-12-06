@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T06:17:39.205Z",
+  "updated_at": "2026-12-06T21:38:15.487Z",
   "org_name": "UnifySuite",
   "sections": {
     "all": {
@@ -60,7 +60,7 @@
       "description_es": "Video, Audio e Imagen con 9 herramientas profesionales integradas (Corte, GIF, Compresión, Fusión).",
       "description_en": "Video, Audio and Image with 9 integrated professional tools (Cut, GIF, Compression, Merge).",
       "repo": "UnifySuite/MultimediaConverter",
-      "exe": "UnifySuite-MultimediaConverter.exe",
+      "exe": "MediaHub-MultimediaConverter.exe",
       "dir": "UnifySuite-MultimediaConverter",
       "icon": "media.png",
       "badge_es": "9 EN 1",
