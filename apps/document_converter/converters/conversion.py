@@ -242,7 +242,7 @@ class DocumentFormats:
         import os
         import time
         
-        temp_dir = tempfile.mkdtemp(prefix="mediahub_pdf2ppt_")
+        temp_dir = tempfile.mkdtemp(prefix="unifysuite_pdf2ppt_")
         try:
             prs = Presentation()
             blank_slide_layout = prs.slide_layouts[6] # Blank

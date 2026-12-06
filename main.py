@@ -14,7 +14,7 @@ def _log_unhandled_error(exc_type, exc_value, exc_traceback):
         pass
     try:
         home = os.environ.get("USERPROFILE") or os.path.expanduser("~")
-        log_dir = os.path.join(home, ".mediahub")
+        log_dir = os.path.join(home, ".unifysuite")
         os.makedirs(log_dir, exist_ok=True)
         with open(os.path.join(log_dir, "launcher_errors.log"), "a", encoding="utf-8") as f:
             f.write(err_msg + "\n" + ("-" * 60) + "\n")

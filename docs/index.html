@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Media Hub • Administrador de Catálogo & Tarjetas</title>
+  <title>UnifySuite • Administrador de Catálogo & Tarjetas</title>
   <style>
     :root {
       --bg-base: #0c0e14;
@@ -580,7 +580,7 @@
     <div class="brand">
       <div class="brand-logo">✦</div>
       <div>
-        <div class="brand-title">Media Hub • Catalog Studio</div>
+        <div class="brand-title">UnifySuite • Catalog Studio</div>
         <div class="brand-sub">Administrador en vivo de tarjetas, visibilidad y repositorios del Launcher</div>
       </div>
     </div>
@@ -622,7 +622,7 @@
     <section class="scanner-panel" id="scannerPanel">
       <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
         <div>
-          <h3 style="font-size:1.05rem;">📡 Radar de Repositorios de <code>Media-Hub-Site</code></h3>
+          <h3 style="font-size:1.05rem;">📡 Radar de Repositorios de <code>UnifySuite</code></h3>
           <p style="font-size:0.84rem; color:var(--text-secondary);" id="scannerSub">
             Escaneando repositorios de la organización para detectar aplicaciones nuevas…
           </p>
@@ -707,7 +707,7 @@
 
           <div class="form-group">
             <label>Repositorio GitHub (Org/Repo)</label>
-            <input type="text" class="form-control" id="f_repo" required placeholder="Media-Hub-Site/MusicalTrainer" />
+            <input type="text" class="form-control" id="f_repo" required placeholder="UnifySuite/MusicalTrainer" />
           </div>
           <div class="form-group">
             <label>Nombre del Ejecutable (.exe)</label>
@@ -716,7 +716,7 @@
 
           <div class="form-group">
             <label>Carpeta de Instalación Local</label>
-            <input type="text" class="form-control" id="f_dir" required placeholder="MediaHub-MusicalTrainer" />
+            <input type="text" class="form-control" id="f_dir" required placeholder="UnifySuite-MusicalTrainer" />
           </div>
           <div class="form-group">
             <label>Archivo de Icono (en assets/hub/)</label>
@@ -725,7 +725,7 @@
 
           <div class="form-group full">
             <label>URL de Icono Remoto (Opcional — para apps nuevas sin actualizar el Launcher)</label>
-            <input type="text" class="form-control" id="f_icon_url" placeholder="https://raw.githubusercontent.com/Media-Hub-Site/MiApp/main/assets/hub/miapp.png" />
+            <input type="text" class="form-control" id="f_icon_url" placeholder="https://raw.githubusercontent.com/UnifySuite/MiApp/main/assets/hub/miapp.png" />
           </div>
         </div>
 
@@ -802,7 +802,7 @@
         <button class="btn" onclick="closeTokenModal()">✕</button>
       </div>
       <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:14px; line-height: 1.5;">
-        Para publicar cambios directamente en <code>Media-Hub-Site/MediaHub-Launcher/catalog.json</code> desde esta página, ingresa tu token de GitHub (personal o de CLI, con permiso <code>repo</code>). Se guarda únicamente en tu navegador.
+        Para publicar cambios directamente en <code>UnifySuite/UnifySuite-Launcher/catalog.json</code> desde esta página, ingresa tu token de GitHub (personal o de CLI, con permiso <code>repo</code>). Se guarda únicamente en tu navegador.
       </p>
       <div class="form-group" style="margin-bottom:14px;">
         <label>GitHub Access Token (gho_... / ghp_... / github_pat_...)</label>
@@ -825,8 +825,8 @@
   <div class="toast" id="toastMsg"></div>
 
   <script>
-    const ORG_NAME = "Media-Hub-Site";
-    const LAUNCHER_REPO = "Media-Hub-Site/MediaHub-Launcher";
+    const ORG_NAME = "UnifySuite";
+    const LAUNCHER_REPO = "UnifySuite/UnifySuite-Launcher";
     const CATALOG_API = `https://api.github.com/repos/${LAUNCHER_REPO}/contents/catalog.json`;
     const CATALOG_RAW = `https://raw.githubusercontent.com/${LAUNCHER_REPO}/main/catalog.json`;
 
@@ -841,13 +841,13 @@
       return String(raw).trim().replace(/^["']|["']$/g, "").trim();
     }
 
-    // 1. Auto-capturar token si viene en el hash (#token=...) desde MediaHub-Launcher
+    // 1. Auto-capturar token si viene en el hash (#token=...) desde UnifySuite-Launcher
     (function captureHashToken() {
       const hash = window.location.hash || "";
       if (hash.startsWith("#token=")) {
         const tok = cleanToken(decodeURIComponent(hash.slice(7)));
         if (tok) {
-          localStorage.setItem("mediahub_gh_token", tok);
+          localStorage.setItem("unifysuite_gh_token", tok);
         }
         history.replaceState(null, "", window.location.pathname + window.location.search);
       }
@@ -1088,7 +1088,7 @@
     }
 
     function scheduleAutoPublish() {
-      const tok = localStorage.getItem("mediahub_gh_token");
+      const tok = localStorage.getItem("unifysuite_gh_token");
       if (!tok) {
         openTokenModal();
         showToast("⚠️ Conecta tu Token de GitHub para que los cambios se publiquen en tu Launcher.", 4800);
@@ -1101,7 +1101,7 @@
     }
 
     function updateTokenButtonUI() {
-      const tok = localStorage.getItem("mediahub_gh_token");
+      const tok = localStorage.getItem("unifysuite_gh_token");
       const btn = document.getElementById("btnTokenStatus");
       if (tok) {
         btn.innerHTML = "🔑 Token Conectado ✓";
@@ -1115,7 +1115,7 @@
     async function loadCatalog() {
       updateTokenButtonUI();
       const headers = { "Accept": "application/vnd.github.raw+json" };
-      const tok = localStorage.getItem("mediahub_gh_token");
+      const tok = localStorage.getItem("unifysuite_gh_token");
       if (tok) headers["Authorization"] = `Bearer ${tok}`;
 
       try {
@@ -1217,7 +1217,7 @@
 
           <div class="toggles-box">
             <div class="toggle-row">
-              <span>👁️ Visible en MediaHub Launcher</span>
+              <span>👁️ Visible en UnifySuite Launcher</span>
               <label class="switch">
                 <input type="checkbox" ${isVisible ? "checked" : ""} onchange="toggleVisible('${appId}', this.checked)" />
                 <span class="slider"></span>
@@ -1278,7 +1278,7 @@
       const data = isEdit ? catalog.apps[appId] : (prefill || {
         name_es: "", name_en: "", badge_es: "NUEVO", badge_en: "NEW",
         description_es: "", description_en: "",
-        repo: `${ORG_NAME}/`, exe: "", dir: "MediaHub-", icon: "media.png",
+        repo: `${ORG_NAME}/`, exe: "", dir: "UnifySuite-", icon: "media.png",
         icon_url: "", category: "tools", visible: true, is_disabled: false, is_hero: false
       });
 
@@ -1360,10 +1360,10 @@
       const sub = document.getElementById("scannerSub");
       panel.classList.add("open");
       list.innerHTML = "";
-      sub.textContent = "Consultando repositorios de Media-Hub-Site en GitHub…";
+      sub.textContent = "Consultando repositorios de UnifySuite en GitHub…";
 
       const headers = {};
-      const tok = localStorage.getItem("mediahub_gh_token");
+      const tok = localStorage.getItem("unifysuite_gh_token");
       if (tok) headers["Authorization"] = `Bearer ${tok}`;
 
       try {
@@ -1375,7 +1375,7 @@
           Object.values(catalog.apps || {}).map(a => (a.repo || "").toLowerCase())
         );
 
-        const ignored = new Set([`${ORG_NAME}/mediahub-launcher`.toLowerCase(), `${ORG_NAME}/android`.toLowerCase()]);
+        const ignored = new Set([`${ORG_NAME}/unifysuite-launcher`.toLowerCase(), `${ORG_NAME}/android`.toLowerCase()]);
         let newCount = 0;
 
         for (const r of repos) {
@@ -1392,13 +1392,13 @@
             _suggested_id: suggestedId,
             name_es: r.name,
             name_en: r.name,
-            description_es: r.description || `Aplicación ${r.name} del ecosistema Media Hub.`,
-            description_en: r.description || `${r.name} application for the Media Hub ecosystem.`,
+            description_es: r.description || `Aplicación ${r.name} del ecosistema UnifySuite.`,
+            description_en: r.description || `${r.name} application for the UnifySuite ecosystem.`,
             badge_es: "NUEVO",
             badge_en: "NEW",
             repo: r.full_name,
             exe: `${r.name}.exe`,
-            dir: `MediaHub-${r.name}`,
+            dir: `UnifySuite-${r.name}`,
             icon: iconLower,
             icon_url: `https://raw.githubusercontent.com/${r.full_name}/main/assets/hub/${iconLower}`,
             category: "tools",
@@ -1447,7 +1447,7 @@
     }
 
     function openTokenModal() {
-      const current = localStorage.getItem("mediahub_gh_token") || "";
+      const current = localStorage.getItem("unifysuite_gh_token") || "";
       document.getElementById("ghTokenInput").value = current;
       const statusEl = document.getElementById("tokenVerifyStatus");
       if (current) {
@@ -1505,7 +1505,7 @@
     async function saveToken() {
       const val = cleanToken(document.getElementById("ghTokenInput").value);
       if (val) {
-        localStorage.setItem("mediahub_gh_token", val);
+        localStorage.setItem("unifysuite_gh_token", val);
         showToast("🔑 Token guardado. Verificando...");
         const ok = await testCurrentToken();
         if (ok) {
@@ -1524,7 +1524,7 @@
     }
 
     function clearToken() {
-      localStorage.removeItem("mediahub_gh_token");
+      localStorage.removeItem("unifysuite_gh_token");
       document.getElementById("ghTokenInput").value = "";
       const statusEl = document.getElementById("tokenVerifyStatus");
       statusEl.style.display = "none";
@@ -1582,7 +1582,7 @@
     }
 
     async function publishToGitHub() {
-      const token = cleanToken(localStorage.getItem("mediahub_gh_token"));
+      const token = cleanToken(localStorage.getItem("unifysuite_gh_token"));
       if (!token) {
         openTokenModal();
         showToast("🔑 Conecta primero tu Token de GitHub para publicar cambios.");
@@ -1609,7 +1609,7 @@
         unsavedChanges = 0;
         const badge = document.getElementById("unsavedBadge");
         if (badge) badge.style.display = "none";
-        showToast("✓ ¡Catálogo publicado! Los cambios ya están activos en MediaHub-Launcher.");
+        showToast("✓ ¡Catálogo publicado! Los cambios ya están activos en UnifySuite-Launcher.");
       } catch (err) {
         if (err.message && err.message.includes("401")) {
           showToast(`❌ Error 401: Token inválido. Haz clic en "🔑 Token GitHub" para corregirlo.`, 6000);

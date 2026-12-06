@@ -9,6 +9,7 @@ import zipfile
 import tempfile
 import threading
 import shutil
+import time
 
 import requests
 from PyQt6.QtWidgets import (
@@ -41,7 +42,7 @@ def get_asset_path(filename):
     """
     Devuelve la ruta absoluta de un asset del Launcher.
     Si es una app nueva agregada dinámicamente desde el catálogo web,
-    busca también en la caché local `~/.mediahub/cache/icons/` y usa Media-Hub.ico como respaldo.
+    busca también en la caché local `~/.unifysuite/cache/icons/` y usa UnifySuite.ico como respaldo.
     """
     if getattr(sys, 'frozen', False):
         base_dir = sys._MEIPASS
@@ -53,27 +54,27 @@ def get_asset_path(filename):
     cached = os.path.join(get_cached_icons_dir(), os.path.basename(filename))
     if os.path.isfile(cached):
         return cached
-    fallback = os.path.join(base_dir, "assets", "hub", "Media-Hub.ico")
+    fallback = os.path.join(base_dir, "assets", "hub", "UnifySuite.ico")
     return fallback if os.path.isfile(fallback) else bundled
 
 
 def get_hub_data_dir() -> str:
-    """Carpeta raíz unificada para datos del Hub en el perfil de usuario: ~/.mediahub"""
+    """Carpeta raíz unificada para datos del Hub en el perfil de usuario: ~/.unifysuite"""
     home = os.environ.get("USERPROFILE") or os.path.expanduser("~")
-    hub_dir = os.path.join(home, ".mediahub")
+    hub_dir = os.path.join(home, ".unifysuite")
     os.makedirs(hub_dir, exist_ok=True)
     return hub_dir
 
 
 def get_apps_install_dir() -> str:
-    """Carpeta raíz donde se instalan las micro-apps: ~/.mediahub/apps/"""
+    """Carpeta raíz donde se instalan las micro-apps: ~/.unifysuite/apps/"""
     path = os.path.join(get_hub_data_dir(), "apps")
     os.makedirs(path, exist_ok=True)
     return path
 
 
 def get_installed_versions_file() -> str:
-    """Archivo JSON donde guardamos las versiones instaladas: ~/.mediahub/installed_versions.json"""
+    """Archivo JSON donde guardamos las versiones instaladas: ~/.unifysuite/installed_versions.json"""
     return os.path.join(get_hub_data_dir(), "installed_versions.json")
 
 
@@ -251,8 +252,9 @@ def launch_app(app_id: str):
             app_lang = get_app_language(app_dir)
 
             env = os.environ.copy()
-            env["MEDIAHUB_APP_LANG"] = app_lang
-            env["MEDIAHUB_LANG"] = app_lang
+            env["UNIFYSUITE_APP_LANG"] = app_lang
+            env["UNIFYSUITE_LANG"] = app_lang
+            env["UNIFYSUITE_LAUNCHED_BY_HUB"] = "1"
             env["LANG"] = f"{app_lang}_ES.UTF-8" if app_lang == "es" else f"{app_lang}_US.UTF-8"
 
             # Iniciar como proceso desacoplado pasando --lang y variables de entorno
@@ -326,7 +328,7 @@ class CheckMicroAppUpdatesThread(QThread):
             installed = load_installed_versions()
             if installed:
                 self.status_changed.emit(t("overlay_checking_updates"))
-            headers = {"User-Agent": "MediaHub-Launcher"}
+            headers = {"User-Agent": "UnifySuite-Launcher"}
             for app_id, cur_v in list(installed.items()):
                 reg = self.apps_snapshot.get(app_id)
                 if not reg:
@@ -376,7 +378,7 @@ class FetchAppSizesThread(QThread):
         try:
             sizes = load_cached_sizes()
             changed = False
-            headers = {"User-Agent": "MediaHub-Launcher"}
+            headers = {"User-Agent": "UnifySuite-Launcher"}
             token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
             if token:
                 headers["Authorization"] = f"Bearer {token}"
@@ -476,7 +478,7 @@ class InstallWorker(QThread):
         api_url = f"https://api.github.com/repos/{repo}/releases/latest"
 
         # Headers con User-Agent estándar para evitar bloqueos y token si está disponible
-        headers = {"User-Agent": "MediaHub-Launcher"}
+        headers = {"User-Agent": "UnifySuite-Launcher"}
         token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
         if token:
             headers["Authorization"] = f"Bearer {token}"
@@ -554,6 +556,15 @@ class InstallWorker(QThread):
         self.progress.emit(main_dl_pct_max, "Instalando archivos…")
         install_base = get_apps_install_dir()
         dest_dir = os.path.join(install_base, reg["dir"])
+
+        # Si la aplicación ya está abierta en Windows, cerrarla para evitar bloqueos de archivos [Errno 13]
+        exe_name = reg.get("exe")
+        if exe_name and sys.platform == "win32":
+            try:
+                subprocess.run(["taskkill", "/F", "/IM", exe_name], capture_output=True, check=False)
+                time.sleep(0.4)
+            except Exception:
+                pass
 
         try:
             if os.path.exists(dest_dir):
@@ -968,13 +979,13 @@ class AppCard(QFrame):
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-#  HubWindow  —  MediaHub Launcher (Bento Grid)
+#  HubWindow  —  UnifySuite Launcher (Bento Grid)
 # ─────────────────────────────────────────────────────────────────────────────
 
 class HubWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("Media Hub")
+        self.setWindowTitle("UnifySuite")
         self.setMinimumSize(980, 640)
         self.resize(1140, 720)
         self._tm = ThemeManager.instance()
@@ -1138,7 +1149,7 @@ class HubWindow(QMainWindow):
         header_text_layout.setSpacing(2)
 
         current_ver = get_launcher_version()
-        self.title_label = QLabel("Media Hub")
+        self.title_label = QLabel("UnifySuite")
         self.title_label.setObjectName("hubTitle")
         self.subtitle_label = QLabel(f"Suite integral de herramientas y conversores multimedia • {current_ver}")
         self.subtitle_label.setObjectName("hubSubtitle")
@@ -1253,7 +1264,7 @@ class HubWindow(QMainWindow):
         self.feedback_btn = QPushButton(t("dock_feedback"))
         self.feedback_btn.setObjectName("dockLink")
         self.feedback_btn.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.feedback_btn.setToolTip("Danos tu opinión o reporta errores para seguir mejorando Media Hub")
+        self.feedback_btn.setToolTip("Danos tu opinión o reporta errores para seguir mejorando UnifySuite")
         self.feedback_btn.clicked.connect(self._open_feedback_form)
         dock_layout.addWidget(self.feedback_btn)
 
@@ -1614,7 +1625,7 @@ class HubWindow(QMainWindow):
         total = len(APP_REGISTRY)
         updates_pending = sum(1 for c in self._card_dict.values() if getattr(c, "_pending_update_version", None))
 
-        # Calcular tamaño ocupado en ~/.mediahub/apps
+        # Calcular tamaño ocupado en ~/.unifysuite/apps
         apps_dir = get_apps_install_dir()
         size_mb = 0.0
         try:
@@ -1831,6 +1842,15 @@ class HubWindow(QMainWindow):
 
         install_base = get_apps_install_dir()
         app_dir = os.path.join(install_base, reg["dir"])
+
+        # Si la app está abierta, cerrarla antes de desinstalar
+        exe_name = reg.get("exe")
+        if exe_name and sys.platform == "win32":
+            try:
+                subprocess.run(["taskkill", "/F", "/IM", exe_name], capture_output=True, check=False)
+                time.sleep(0.4)
+            except Exception:
+                pass
 
         try:
             if os.path.exists(app_dir):

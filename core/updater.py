@@ -28,7 +28,7 @@ def extract_version_from_release(data: dict) -> str:
 
     for asset in data.get("assets", []):
         asset_name = asset.get("name", "")
-        match = re.search(r'MediaHub[_\-v]+([\d.]+)', asset_name, re.IGNORECASE)
+        match = re.search(r'UnifySuite[_\-v]+([\d.]+)', asset_name, re.IGNORECASE)
         if match:
             return match.group(1)
 
@@ -100,7 +100,7 @@ class UpdateDialog(QDialog):
 
         # Description
         self.desc_browser = QTextBrowser()
-        self.desc_browser.setMarkdown(description if description else "Nueva versión de Media Hub Launcher disponible.")
+        self.desc_browser.setMarkdown(description if description else "Nueva versión de UnifySuite Launcher disponible.")
         self.desc_browser.setOpenExternalLinks(True)
         layout.addWidget(self.desc_browser)
 
@@ -141,7 +141,7 @@ class UpdateDialog(QDialog):
         self.desc_browser.setEnabled(False)
 
         # Create temp file path
-        filename = f"MediaHub_Update_{self.version}.exe"
+        filename = f"UnifySuite_Update_{self.version}.exe"
         temp_dir = os.environ.get("TEMP", os.path.expanduser("~"))
         save_path = os.path.join(temp_dir, filename)
 
@@ -190,7 +190,7 @@ class CheckUpdateThread(QThread):
 
     def run(self):
         try:
-            headers = {"User-Agent": "MediaHub-Launcher"}
+            headers = {"User-Agent": "UnifySuite-Launcher"}
             token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
             if token:
                 headers["Authorization"] = f"Bearer {token}"
@@ -256,7 +256,7 @@ class CheckUpdateThread(QThread):
                         data = None
 
                 if isinstance(data, dict):
-                    description = data.get("body", "Nueva versión de Media Hub disponible.")
+                    description = data.get("body", "Nueva versión de UnifySuite disponible.")
                     assets = data.get("assets", [])
                     download_url = None
                     size_mb = 0.0
@@ -267,8 +267,8 @@ class CheckUpdateThread(QThread):
                             break
                 else:
                     tag_str = raw_tag or f"v{lat_v}"
-                    description = f"Nueva actualización v{lat_v} de Media Hub Launcher disponible."
-                    download_url = f"https://github.com/{GITHUB_REPO}/releases/download/{tag_str}/MediaHubInstaller.exe"
+                    description = f"Nueva actualización v{lat_v} de UnifySuite Launcher disponible."
+                    download_url = f"https://github.com/{GITHUB_REPO}/releases/download/{tag_str}/UnifySuiteInstaller.exe"
                     size_mb = 32.8
 
                 if download_url:

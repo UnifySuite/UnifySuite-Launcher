@@ -284,7 +284,7 @@ class ImageEnhancerLogic:
         appdata_dir = os.environ.get('ProgramData')
         if not appdata_dir:
             appdata_dir = os.environ.get('APPDATA') or os.path.expanduser('~')
-        models_dir = os.path.join(appdata_dir, "MediaHub", "models", "realesrgan")
+        models_dir = os.path.join(appdata_dir, "UnifySuite", "models", "realesrgan")
         os.makedirs(models_dir, exist_ok=True)
         exe_path = os.path.join(models_dir, "realesrgan-ncnn-vulkan.exe")
         
@@ -505,7 +505,7 @@ class SubtitleGeneratorLogic:
         appdata_dir = os.environ.get('ProgramData')
         if not appdata_dir:
             appdata_dir = os.environ.get('APPDATA') or os.path.expanduser('~')
-        whisper_dir = os.path.join(appdata_dir, "MediaHub", "models", "whisper")
+        whisper_dir = os.path.join(appdata_dir, "UnifySuite", "models", "whisper")
         os.makedirs(whisper_dir, exist_ok=True)
         exe_path = os.path.join(whisper_dir, "main.exe")
         
@@ -530,7 +530,7 @@ class SubtitleGeneratorLogic:
         appdata_dir = os.environ.get('ProgramData')
         if not appdata_dir:
             appdata_dir = os.environ.get('APPDATA') or os.path.expanduser('~')
-        models_dir = os.path.join(appdata_dir, "MediaHub", "models", "whisper")
+        models_dir = os.path.join(appdata_dir, "UnifySuite", "models", "whisper")
         os.makedirs(models_dir, exist_ok=True)
         
         model_name = f"ggml-{model_size}.bin"

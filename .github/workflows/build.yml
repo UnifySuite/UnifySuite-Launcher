@@ -1,4 +1,4 @@
-name: Build and Release Media Hub
+name: Build and Release UnifySuite
 
 on:
   push:
@@ -43,8 +43,8 @@ jobs:
         shell: pwsh
         run: |
           $ver = "${{ steps.tag_name.outputs.CLEAN_VERSION }}"
-          (Get-Content Media-Hub.iss) -replace 'AppVersion=.*', "AppVersion=$ver" | Set-Content Media-Hub.iss
-          Write-Host "Updated Media-Hub.iss AppVersion to $ver"
+          (Get-Content UnifySuite.iss) -replace 'AppVersion=.*', "AppVersion=$ver" | Set-Content UnifySuite.iss
+          Write-Host "Updated UnifySuite.iss AppVersion to $ver"
 
       - name: Install Dependencies
         run: |
@@ -57,28 +57,40 @@ jobs:
 
       - name: Sign Executable Binary (Code Signing)
         shell: pwsh
+        env:
+          UNIFYSUITE_CERT_BASE64: ${{ secrets.UNIFYSUITE_CERT_BASE64 || secrets.MEDIAHUB_CERT_BASE64 }}
+          UNIFYSUITE_CERT_PASSWORD: ${{ secrets.UNIFYSUITE_CERT_PASSWORD || secrets.MEDIAHUB_CERT_PASSWORD }}
         run: |
-          if (Test-Path "dist\Media Hub\Media Hub.exe") {
-            .\scripts\sign_binary.ps1 -FilePath "dist\Media Hub\Media Hub.exe"
+          if (Test-Path "dist\UnifySuite\UnifySuite.exe") {
+            .\scripts\sign_binary.ps1 -FilePath "dist\UnifySuite\UnifySuite.exe"
+          } else {
+            Write-Error "No se encontró el ejecutable a firmar: dist\UnifySuite\UnifySuite.exe"
+            exit 1
           }
 
       - name: Build Installer with Inno Setup
         uses: Minionguyjpro/Inno-Setup-Action@v1.2.2
         with:
-          path: Media-Hub.iss
+          path: UnifySuite.iss
 
       - name: Sign Inno Setup Installer
         shell: pwsh
+        env:
+          UNIFYSUITE_CERT_BASE64: ${{ secrets.UNIFYSUITE_CERT_BASE64 || secrets.MEDIAHUB_CERT_BASE64 }}
+          UNIFYSUITE_CERT_PASSWORD: ${{ secrets.UNIFYSUITE_CERT_PASSWORD || secrets.MEDIAHUB_CERT_PASSWORD }}
         run: |
-          if (Test-Path "Output\MediaHubInstaller.exe") {
-            .\scripts\sign_binary.ps1 -FilePath "Output\MediaHubInstaller.exe"
+          if (Test-Path "Output\UnifySuiteInstaller.exe") {
+            .\scripts\sign_binary.ps1 -FilePath "Output\UnifySuiteInstaller.exe"
+          } else {
+            Write-Error "No se encontró el instalador a firmar: Output\UnifySuiteInstaller.exe"
+            exit 1
           }
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.tag_name.outputs.TAG }}
-          name: Media Hub Release ${{ steps.tag_name.outputs.TAG }}
+          name: UnifySuite Release ${{ steps.tag_name.outputs.TAG }}
           files: |
             Output/*.exe
             dist/*.exe

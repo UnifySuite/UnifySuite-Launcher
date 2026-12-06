@@ -3,7 +3,7 @@ core/config.py
 ──────────────
 Configuración global del Launcher, categorías de secciones y catálogo dinámico de micro-aplicaciones.
 Soporta sincronización en vivo con `catalog.json` remoto en GitHub (gestionable desde el Panel Web
-en GitHub Pages), caché local offline en `~/.mediahub/catalog_cache.json` y descarga dinámica de iconos.
+en GitHub Pages), caché local offline en `~/.unifysuite/catalog_cache.json` y descarga dinámica de iconos.
 """
 
 import os
@@ -14,13 +14,13 @@ import time
 import hashlib
 import requests
 
-GITHUB_REPO = "Media-Hub-Site/MediaHub-Launcher"
-ORG_NAME = "Media-Hub-Site"
+GITHUB_REPO = "UnifySuite/UnifySuite-Launcher"
+ORG_NAME = "UnifySuite"
 
 GIT_INFO_REFS_URL = f"https://github.com/{GITHUB_REPO}.git/info/refs?service=git-upload-pack"
 CATALOG_API_URL = f"https://api.github.com/repos/{GITHUB_REPO}/contents/catalog.json?ref=main"
 CATALOG_RAW_URL = f"https://raw.githubusercontent.com/{GITHUB_REPO}/main/catalog.json"
-ADMIN_PANEL_URL = f"https://media-hub-site.github.io/MediaHub-Launcher/"
+ADMIN_PANEL_URL = f"https://unifysuite.github.io/UnifySuite-Launcher/"
 
 # Fallback si aún no existe archivo de versión local ni conexión
 DEFAULT_LAUNCHER_VERSION = "v1.7.0"
@@ -34,7 +34,7 @@ def get_base_dir() -> str:
 
 def get_launcher_data_dir() -> str:
     home = os.environ.get("USERPROFILE") or os.path.expanduser("~")
-    path = os.path.join(home, ".mediahub")
+    path = os.path.join(home, ".unifysuite")
     os.makedirs(path, exist_ok=True)
     return path
 
@@ -58,7 +58,7 @@ def get_launcher_version() -> str:
     Obtiene la versión actual del launcher.
     Prioridad:
     1. Archivo local de instalación empaquetado (version.json junto al exe o root).
-    2. Archivo persistido de usuario (~/.mediahub/launcher_version.json).
+    2. Archivo persistido de usuario (~/.unifysuite/launcher_version.json).
     3. DEFAULT_LAUNCHER_VERSION (ej. v1.6.0).
     """
     bundled_file = os.path.join(get_base_dir(), "version.json")
@@ -106,8 +106,8 @@ SECTION_CATEGORIES = {
         "icon": "✦",
         "name_es": "Explorar Todo",
         "name_en": "Explore All",
-        "desc_es": "Todas las aplicaciones organizadas por secciones dentro del ecosistema Media Hub.",
-        "desc_en": "All applications organized by sections across the Media Hub ecosystem.",
+        "desc_es": "Todas las aplicaciones organizadas por secciones dentro del ecosistema UnifySuite.",
+        "desc_en": "All applications organized by sections across the UnifySuite ecosystem.",
     },
     "tools": {
         "icon": "🛠️",
@@ -156,8 +156,8 @@ DEFAULT_APP_REGISTRY = {
         "description_en": "Video, Audio and Image with 9 integrated professional tools (Cut, GIF, Compression, Merge).",
         "description":    "Video, Audio e Imagen con 9 herramientas profesionales integradas (Corte, GIF, Compresión, Fusión).",
         "repo":           f"{ORG_NAME}/MultimediaConverter",
-        "exe":            "MediaHub-MultimediaConverter.exe",
-        "dir":            "MediaHub-MultimediaConverter",
+        "exe":            "UnifySuite-MultimediaConverter.exe",
+        "dir":            "UnifySuite-MultimediaConverter",
         "icon":           "media.png",
         "badge_es":       "9 EN 1",
         "badge_en":       "9 IN 1",
@@ -173,8 +173,8 @@ DEFAULT_APP_REGISTRY = {
         "description_en": "Background remover, AI upscaler and batch watermarking for your photos.",
         "description":    "Borrador de fondos, escalador y marca de agua en lote para tus fotografías.",
         "repo":           f"{ORG_NAME}/ImageTools",
-        "exe":            "MediaHub-ImageTools.exe",
-        "dir":            "MediaHub-ImageTools",
+        "exe":            "UnifySuite-ImageTools.exe",
+        "dir":            "UnifySuite-ImageTools",
         "icon":           "quality.webp",
         "badge_es":       "CREATIVO",
         "badge_en":       "CREATIVE",
@@ -189,8 +189,8 @@ DEFAULT_APP_REGISTRY = {
         "description_en": "Automatic subtitle transcription and burning with Whisper AI locally.",
         "description":    "Transcripción y generación automática de subtítulos con Whisper AI de forma local.",
         "repo":           f"{ORG_NAME}/SubtitleGenerator",
-        "exe":            "MediaHub-SubtitleGenerator.exe",
-        "dir":            "MediaHub-SubtitleGenerator",
+        "exe":            "UnifySuite-SubtitleGenerator.exe",
+        "dir":            "UnifySuite-SubtitleGenerator",
         "icon":           "subtitle.png",
         "badge_es":       "IA LOCAL",
         "badge_en":       "LOCAL AI",
@@ -205,8 +205,8 @@ DEFAULT_APP_REGISTRY = {
         "description_en": "Intelligent conversion between PDF, Word, Excel, PowerPoint and images at 300 DPI.",
         "description":    "Conversión inteligente entre PDF, Word, Excel, PowerPoint e imágenes a 300 DPI.",
         "repo":           f"{ORG_NAME}/DocumentConverter",
-        "exe":            "MediaHub-DocumentConverter.exe",
-        "dir":            "MediaHub-DocumentConverter",
+        "exe":            "UnifySuite-DocumentConverter.exe",
+        "dir":            "UnifySuite-DocumentConverter",
         "icon":           "docs.png",
         "badge_es":       "OFICINA",
         "badge_en":       "OFFICE",
@@ -221,8 +221,8 @@ DEFAULT_APP_REGISTRY = {
         "description_en": "Batch downloader from YouTube, TikTok, Instagram and playlists with parallel support.",
         "description":    "Descarga por lotes desde YouTube, TikTok, Instagram y playlists con soporte paralelo.",
         "repo":           f"{ORG_NAME}/LinkConverter",
-        "exe":            "MediaHub-LinkConverter.exe",
-        "dir":            "MediaHub-LinkConverter",
+        "exe":            "UnifySuite-LinkConverter.exe",
+        "dir":            "UnifySuite-LinkConverter",
         "icon":           "link_converter.webp",
         "badge_es":       "BATCH",
         "badge_en":       "BATCH",
@@ -238,7 +238,7 @@ DEFAULT_APP_REGISTRY = {
         "description":    "Estudio editorial de fuentes Unicode, caracteres invisibles, símbolos raros, marcos y emojis.",
         "repo":           f"{ORG_NAME}/FontFamily",
         "exe":            "FontFamily.exe",
-        "dir":            "MediaHub-FontFamily",
+        "dir":            "UnifySuite-FontFamily",
         "icon":           "fontfamily.png",
         "badge_es":       "TIPOGRAFÍA",
         "badge_en":       "TYPOGRAPHY",
@@ -255,7 +255,7 @@ DEFAULT_APP_REGISTRY = {
         "description":    "Suite de alertas OBS, puntos de canal con Voces IA y analíticas en vivo para Twitch.",
         "repo":           f"{ORG_NAME}/StreamStudio",
         "exe":            "StreamStudio.exe",
-        "dir":            "MediaHub-StreamStudio",
+        "dir":            "UnifySuite-StreamStudio",
         "icon":           "streamstudio.png",
         "badge_es":       "STREAMING",
         "badge_en":       "STREAMING",
@@ -272,7 +272,7 @@ DEFAULT_APP_REGISTRY = {
         "description":    "Laboratorio de síntesis matemática, fórmulas Bytebeat y efectos procedurales SFX.",
         "repo":           f"{ORG_NAME}/AudioLab",
         "exe":            "AudioLab.exe",
-        "dir":            "MediaHub-AudioLab",
+        "dir":            "UnifySuite-AudioLab",
         "icon":           "audiolab.png",
         "badge_es":       "SÍNTESIS",
         "badge_en":       "SYNTH",
@@ -289,7 +289,7 @@ DEFAULT_APP_REGISTRY = {
         "description":    "Conservatorio interactivo de lectura de partituras en 4 claves, armaduras, intervalos, acordes, diapasón y oído musical.",
         "repo":           f"{ORG_NAME}/MusicalTrainer",
         "exe":            "MusicalTrainer.exe",
-        "dir":            "MediaHub-MusicalTrainer",
+        "dir":            "UnifySuite-MusicalTrainer",
         "icon":           "musicaltrainer.png",
         "badge_es":       "CONSERVATORIO",
         "badge_en":       "CONSERVATORY",
@@ -306,7 +306,7 @@ DEFAULT_APP_REGISTRY = {
         "description":    "Gestión financiera, seguimiento de gastos, presupuestos y balance en tiempo real.",
         "repo":           f"{ORG_NAME}/GestorPresupuestario",
         "exe":            "GestorPresupuestario.exe",
-        "dir":            "MediaHub-GestorPresupuestario",
+        "dir":            "UnifySuite-GestorPresupuestario",
         "icon":           "presupuesto.png",
         "badge_es":       "FINANZAS",
         "badge_en":       "FINANCE",
@@ -323,7 +323,7 @@ DEFAULT_APP_REGISTRY = {
         "description":    "Hub de planimetría técnica y arquitectura para estudiantes y profesionales.",
         "repo":           f"{ORG_NAME}/ChilePlanos",
         "exe":            "ChilePlanos.exe",
-        "dir":            "MediaHub-ChilePlanos",
+        "dir":            "UnifySuite-ChilePlanos",
         "icon":           "chileplanos.png",
         "badge_es":       "PLANOS",
         "badge_en":       "BLUEPRINTS",
@@ -340,7 +340,7 @@ DEFAULT_APP_REGISTRY = {
         "description":    "Asistente Blue Team de ciberseguridad, puertos, red y logs traducidos en tiempo real.",
         "repo":           f"{ORG_NAME}/BlueGuard",
         "exe":            "BlueGuard.exe",
-        "dir":            "MediaHub-BlueGuard",
+        "dir":            "UnifySuite-BlueGuard",
         "icon":           "blueguard.png",
         "badge_es":       "SEGURIDAD",
         "badge_en":       "SECURITY",
@@ -407,7 +407,7 @@ def _normalize_app_entry(app_id: str, raw: dict) -> dict:
     entry["badge"] = badge_es
     entry["repo"] = repo
     entry["exe"] = entry.get("exe") or f"{repo_short}.exe"
-    entry["dir"] = entry.get("dir") or f"MediaHub-{repo_short}"
+    entry["dir"] = entry.get("dir") or f"UnifySuite-{repo_short}"
     entry["icon"] = entry.get("icon") or f"{repo_short.lower()}.png"
     entry["category"] = entry.get("category") or "tools"
     entry["is_hero"] = bool(entry.get("is_hero", False))
@@ -466,7 +466,7 @@ def load_initial_catalog() -> None:
     """
     Carga el catálogo inicial al arrancar el Launcher:
     1. Lee `catalog.json` empaquetado con la aplicación.
-    2. Si existe `~/.mediahub/catalog_cache.json` (última sincronización remota), lo aplica encima.
+    2. Si existe `~/.unifysuite/catalog_cache.json` (última sincronización remota), lo aplica encima.
     """
     bundled_catalog = os.path.join(get_base_dir(), "catalog.json")
     if os.path.isfile(bundled_catalog):
@@ -489,7 +489,7 @@ def ensure_app_icon_cached(app_id: str, app_meta: dict) -> None:
     """
     Si el icono de una aplicación nueva no está empaquetado localmente en `assets/hub/`,
     lo descarga automáticamente desde `icon_url` o desde el repositorio de la app en GitHub
-    y lo guarda en `~/.mediahub/cache/icons/`.
+    y lo guarda en `~/.unifysuite/cache/icons/`.
     """
     icon_name = app_meta.get("icon", "")
     if not icon_name:
@@ -510,6 +510,8 @@ def ensure_app_icon_cached(app_id: str, app_meta: dict) -> None:
     if repo:
         candidate_urls.append(f"https://raw.githubusercontent.com/{repo}/main/assets/hub/{icon_name}")
         candidate_urls.append(f"https://raw.githubusercontent.com/{repo}/master/assets/hub/{icon_name}")
+        candidate_urls.append(f"https://raw.githubusercontent.com/{repo}/main/assets/{icon_name}")
+        candidate_urls.append(f"https://raw.githubusercontent.com/{repo}/master/assets/{icon_name}")
     candidate_urls.append(f"https://raw.githubusercontent.com/{GITHUB_REPO}/main/assets/hub/{icon_name}")
 
     for url in candidate_urls:
@@ -532,10 +534,10 @@ def fetch_remote_catalog_payload(timeout: float = 4.5, known_sha: str = "") -> t
     2. Si el SHA coincide con `known_sha`, retorna `(None, latest_sha)` de inmediato.
     3. Descarga `raw.githubusercontent.com/.../<latest_sha>/catalog.json` (URL inmutable sin caché viejo).
     4. Si falla, usa `CATALOG_API_URL` y `CATALOG_RAW_URL` como respaldo.
-    5. Pre-descarga iconos nuevos a `~/.mediahub/cache/icons/` y guarda `catalog_cache.json`.
+    5. Pre-descarga iconos nuevos a `~/.unifysuite/cache/icons/` y guarda `catalog_cache.json`.
     """
     base_headers = {
-        "User-Agent": "MediaHub-Launcher",
+        "User-Agent": "UnifySuite-Launcher",
         "Cache-Control": "no-cache",
     }
     latest_sha = ""

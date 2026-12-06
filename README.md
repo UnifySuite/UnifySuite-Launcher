@@ -1,9 +1,9 @@
-# 🎛️ Media Hub — Launcher
+# 🎛️ UnifySuite — Launcher
 
 Aplicación de escritorio con diversas herramientas para su uso cotidiano, ¿alguna vez necesitaste convertir archivos a otro formato o resolver una tarea digital rápida sin complicaciones?  
-**MediaHub-Launcher** centraliza un ecosistema completo de aplicaciones independientes a tu disposición: conversiones multimedia de alto rendimiento, procesamiento con modelos de IA, utilidades de audio, gestión de documentos y herramientas de productividad.
+**UnifySuite-Launcher** centraliza un ecosistema completo de aplicaciones independientes a tu disposición: conversiones multimedia de alto rendimiento, procesamiento con modelos de IA, utilidades de audio, gestión de documentos y herramientas de productividad.
 
-[Descargar última versión](https://github.com/Media-Hub-Site/MediaHub-Launcher/releases/latest)
+[Descargar última versión](https://github.com/UnifySuite/UnifySuite-Launcher/releases/latest)
 
 ---
 
@@ -66,8 +66,8 @@ Corta o recorta archivos de audio visualizando el waveform interactivo, con sopo
 
 ### 1. Clonar el repositorio
 ```powershell
-git clone https://github.com/Alan-Dave/MediaHub_Converter.git
-cd MediaHub_Converter
+git clone https://github.com/Alan-Dave/UnifySuite_Converter.git
+cd UnifySuite_Converter
 ```
 
 ### 2. Crear y activar entorno virtual
@@ -95,4 +95,4 @@ python main.py
 ```
 
 ## ⚙️ Compilación Autónoma (GitHub Actions)
-El repositorio viene con un script automatizado. Cada vez que hagas `push` de un tag (`v1.x.x`), los servidores de GitHub Actions construirán el instalador del *Media Hub* y lo subirán directamente a la pestaña **Releases**.
+El repositorio viene con un script automatizado. Cada vez que hagas `push` de un tag (`v1.x.x`), los servidores de GitHub Actions construirán el instalador del *UnifySuite* y lo subirán directamente a la pestaña **Releases**.

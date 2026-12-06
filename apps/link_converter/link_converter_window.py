@@ -325,7 +325,7 @@ class LinkConverterWindow(QWidget):
 
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("Link Converter — Media Hub")
+        self.setWindowTitle("Link Converter — UnifySuite")
         self.resize(1020, 720)
         self.setMinimumSize(920, 620)
         apply_window_theme(self)

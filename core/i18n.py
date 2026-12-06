@@ -1,7 +1,7 @@
 """
 core/i18n.py
 ────────────
-Gestor central de internacionalización (i18n) para Media Hub.
+Gestor central de internacionalización (i18n) para UnifySuite.
 Permite persistir y alternar el idioma base entre Español ('es') e Inglés ('en').
 """
 
@@ -11,7 +11,7 @@ import locale
 
 LANG_CONFIG_FILE = os.path.join(
     os.environ.get("USERPROFILE") or os.path.expanduser("~"),
-    ".mediahub",
+    ".unifysuite",
     "language.json"
 )
 
@@ -19,7 +19,7 @@ DEFAULT_LANG = "es"
 
 STRINGS = {
     "es": {
-        "app_title": "Media Hub",
+        "app_title": "UnifySuite",
         "app_subtitle": "Suite integral de herramientas y conversores multimedia • {version}",
         "search_placeholder": "Filtrar herramientas...",
         "btn_light_mode": "Modo Claro",
@@ -28,7 +28,7 @@ STRINGS = {
         "dock_updates": "Hay {count} actualización(es) disponible(s) • Ocupado: {size}",
         "dock_installed": "✓ {count} de {total} herramientas instaladas • {size} en disco",
         "dock_feedback": "Encuesta de Satisfacción",
-        "dock_feedback_tooltip": "Danos tu opinión o reporta errores para seguir mejorando Media Hub",
+        "dock_feedback_tooltip": "Danos tu opinión o reporta errores para seguir mejorando UnifySuite",
         "dock_folder": "Abrir carpeta de apps",
         "status_ready": "● Listo",
         "status_uninstalled": "No instalada",
@@ -74,20 +74,20 @@ STRINGS = {
         "btn_sound_tooltip": "Activar o silenciar los efectos de sonido de la interfaz",
         "sidebar_header": "SECCIONES",
         "games_empty_title": "🎮 Zona Arcade & Juegos Livianos",
-        "games_empty_desc": "Este espacio está reservado para la colección de juegos livianos de entretenimiento inmediato de Media Hub. ¡Próximamente disponibles para instalar!",
+        "games_empty_desc": "Este espacio está reservado para la colección de juegos livianos de entretenimiento inmediato de UnifySuite. ¡Próximamente disponibles para instalar!",
         "installed_empty_title": "Aún no tienes aplicaciones instaladas",
         "installed_empty_desc": "Explora las secciones de Herramientas, Estudio o Administración y haz clic en 'Instalar' para descargar tu primera app.",
         "btn_sync_catalog": "🔄 Catálogo",
         "btn_sync_catalog_tooltip": "Sincronizar tarjetas y aplicaciones desde el catálogo en la nube",
         "btn_syncing": "⏳ Sincronizando…",
         "dock_admin_panel": "⚙️ Panel Admin Web",
-        "dock_admin_panel_tooltip": "Abrir el administrador web de tarjetas de Media Hub en GitHub Pages",
+        "dock_admin_panel_tooltip": "Abrir el administrador web de tarjetas de UnifySuite en GitHub Pages",
         "overlay_checking_updates": "Comprobando actualizaciones de las aplicaciones...",
         "overlay_installing_multiple": "Instalando y configurando aplicaciones ({count} en progreso)...",
         "overlay_wait": "Por favor, espera un momento",
     },
     "en": {
-        "app_title": "Media Hub",
+        "app_title": "UnifySuite",
         "app_subtitle": "Comprehensive multimedia toolkit and converters suite • {version}",
         "search_placeholder": "Search tools...",
         "btn_light_mode": "Light Mode",
@@ -96,7 +96,7 @@ STRINGS = {
         "dock_updates": "{count} update(s) available • Storage used: {size}",
         "dock_installed": "✓ {count} of {total} tools installed • {size} on disk",
         "dock_feedback": "Satisfaction Survey",
-        "dock_feedback_tooltip": "Give us your feedback or report bugs to help us improve Media Hub",
+        "dock_feedback_tooltip": "Give us your feedback or report bugs to help us improve UnifySuite",
         "dock_folder": "Open apps folder",
         "status_ready": "● Ready",
         "status_uninstalled": "Not installed",
@@ -142,14 +142,14 @@ STRINGS = {
         "btn_sound_tooltip": "Toggle interface sound effects",
         "sidebar_header": "SECTIONS",
         "games_empty_title": "🎮 Arcade & Lightweight Games Zone",
-        "games_empty_desc": "This space is reserved for Media Hub's upcoming collection of lightweight instant-entertainment mini-games. Stay tuned!",
+        "games_empty_desc": "This space is reserved for UnifySuite's upcoming collection of lightweight instant-entertainment mini-games. Stay tuned!",
         "installed_empty_title": "No applications installed yet",
         "installed_empty_desc": "Explore the Tools, Studio or Management sections and click 'Install' to download your first app.",
         "btn_sync_catalog": "🔄 Catalog",
         "btn_sync_catalog_tooltip": "Sync app cards and catalog from the cloud",
         "btn_syncing": "⏳ Syncing…",
         "dock_admin_panel": "⚙️ Web Admin Panel",
-        "dock_admin_panel_tooltip": "Open Media Hub's web card manager on GitHub Pages",
+        "dock_admin_panel_tooltip": "Open UnifySuite's web card manager on GitHub Pages",
         "overlay_checking_updates": "Checking for application updates...",
         "overlay_installing_multiple": "Installing and configuring applications ({count} in progress)...",
         "overlay_wait": "Please wait a moment",
@@ -200,7 +200,7 @@ def save_current_language(lang: str):
 def get_app_lang_file(app_dir_name: str) -> str:
     """Ruta al archivo de configuración de idioma de una micro-app."""
     home = os.environ.get("USERPROFILE") or os.path.expanduser("~")
-    return os.path.join(home, ".mediahub", "apps", app_dir_name, "config_lang.json")
+    return os.path.join(home, ".unifysuite", "apps", app_dir_name, "config_lang.json")
 
 
 def save_app_language(app_dir_name: str, lang: str):
