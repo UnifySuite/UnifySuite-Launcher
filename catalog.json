@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T22:21:43.792Z",
+  "updated_at": "2026-12-22T22:43:52.924Z",
   "org_name": "UnifySuite",
   "sections": {
     "all": {
@@ -211,7 +211,7 @@
       "badge_en": "FINANCE",
       "category": "admin",
       "is_hero": false,
-      "is_disabled": true,
+      "is_disabled": false,
       "visible": true
     },
     "chile_planos": {
